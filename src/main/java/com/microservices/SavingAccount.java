@@ -1,7 +1,12 @@
 package com.microservices;
 
-public class SavingAccount extends Account{
+public class SavingAccount extends Account implements Intrest {
     private double minimumBalance;
+
+    @Override
+    public void displayAccountType(){
+        System.out.println("Account type is Saving Account");
+    }
 
     public SavingAccount(int accountNumber,
                          String accountHolderName,
@@ -24,4 +29,11 @@ public double getMinimumBalance() {
             super.withdraw(amount);
         }
 }
+
+@Override
+    public void calculateIntrest(){
+        double intrest=getBalance()*0.05;
+    System.out.println("Intrest Amount "+ intrest);
+}
+
 }

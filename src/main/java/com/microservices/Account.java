@@ -2,10 +2,13 @@ package com.microservices;
 
 import java.util.Scanner;
 
-public class Account {
+public abstract class Account implements Transaction {
 private int accountNumber;
 private String accountHolderName;
 private double balance;
+
+
+public abstract void displayAccountType();
 
 // constructor
      public Account(int accountNumber, String accountHolderName, double balance) {
