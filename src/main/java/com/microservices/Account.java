@@ -43,14 +43,14 @@ public abstract void displayAccountType();
     // method
 
     public void deposite(double amount){
-        if(amount>0){
-            balance+=amount;
-            System.out.println("deposite Successful !");
-            System.out.println("updatedBalance"+balance);
+        if(amount<=0){
+            throw new InvalidAmountException("Deposite amount must be grater than zero ");
 
-        }else{
-            System.out.println("invalid deposite amount");
         }
+
+        balance+=amount;
+        System.out.println("Deposite Successfully");
+        System.out.println("Updated Balance is "+balance);
 
     }
 

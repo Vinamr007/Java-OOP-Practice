@@ -15,13 +15,37 @@ public class Main {
 
         System.out.println("Initial Balance: " +
                 account.getBalance());
+//valid deposite
+        try{
+            account.deposite(2000);
+        }catch(InvalidAmountException e){
+            System.out.println("Transaction Failed"+e.getMessage());
+        }
+
+        // incalid deposite
+        try{
+            account.deposite(-500);
+        }catch(InvalidAmountException e){
+            System.out.println("Transaction Failed"+e.getMessage());
+        }
 
 
+
+        //valid withdraw
         try {
             account.withdraw(3000);
         }catch(InsufficentBalanceException e){
             System.out.println("Transaction Failed"+e.getMessage());
         }
+
+//Insufficent balnce
+        try{
+            account.withdraw(500000);
+        }catch(InsufficentBalanceException e){
+            System.out.println("Transaction Failed"+e.getMessage());
+        }
+
+
 
 
         account.displayAccountType();
