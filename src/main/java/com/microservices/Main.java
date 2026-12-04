@@ -8,19 +8,32 @@ public class Main {
                 101, "Vinamr", 10000, 2000
         );
 
+        System.out.println("===== BANK MANAGEMENT SYSTEM =====");
+
         System.out.println("Account Holder: " +
                 account.getAccountHolderName());
 
-        System.out.println("Balance: " +
+        System.out.println("Initial Balance: " +
                 account.getBalance());
 
-        account.deposite(2000);
-        account.withdraw(3000);
+
+        try {
+            account.withdraw(3000);
+        }catch(InsufficentBalanceException e){
+            System.out.println("Transaction Failed"+e.getMessage());
+        }
+
 
         account.displayAccountType();
 
-        // Interface implementation
-        SavingAccount saving = (SavingAccount) account;
-        saving.calculateIntrest();
+        Intrest intrestAccount=(Intrest)account;
+        intrestAccount.calculateIntrest();
+
+
+        System.out.println("Final Balance: " +
+                account.getBalance());
+
+        System.out.println("Program continues successfully!");
+
     }
 }

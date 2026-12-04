@@ -57,9 +57,10 @@ public abstract void displayAccountType();
 
     public void withdraw(double amount){
          if(amount<=0){
-             System.out.println("invalid withdraw amount!");
-         }else if(amount>balance){
-             System.out.println("insufficent balance");
+        throw new InsufficentBalanceException(" withdrawal amount must be grater then zero");
+         }
+         else if(amount>balance){
+            throw new InsufficentBalanceException("insufficent Balance ! Available Balance :"+balance)      ;
          }else{
              balance-=amount;
              System.out.println("withdraw Successful !");
